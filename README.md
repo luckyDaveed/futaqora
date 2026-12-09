@@ -1,39 +1,41 @@
-# FUTAQORA
+# FUTAQORA — Football Intelligence
 
-FUTAQORA is a Streamlit football data and AI-analysis application.
+Premium, mobile-friendly Streamlit application for football fixtures, live scores, provider predictions and AI-assisted match explanations.
 
-## Features
-- Fixtures by date and live fixtures from API-Football.
-- Match selection and provider prediction/comparison data where available.
-- Gemini-generated match explanations grounded in the returned provider data.
-- Player photo gallery using API-Football player records.
-- Dark charcoal and neon-green sports-tech interface.
+## Files
+- `app.py` — application
+- `requirements.txt` — Python dependencies
+- `.gitignore` — excludes local secrets and temporary files
 
 ## Deploy on Streamlit Community Cloud
-1. Push `app.py`, `requirements.txt`, `README.md`, and `.gitignore` to your GitHub repository.
-2. In Streamlit Community Cloud, create an app from that repository.
-3. Set the main file path to `app.py`.
-4. Before running the app, open the app's **Settings → Secrets** and add:
+1. Push these files to the existing `futaqora` GitHub repository.
+2. In Streamlit Community Cloud, select the existing app connected to `luckyDaveed/futaqora`.
+3. Set the main file path to `app.py` if asked.
+4. Streamlit normally detects GitHub commits and rebuilds the app automatically.
+
+## Add secrets safely
+In the Streamlit app dashboard, open **App settings → Secrets** and add:
 
 ```toml
-API_FOOTBALL_KEY = "your_api_football_key"
-GEMINI_API_KEY = "your_gemini_api_key"
-GEMINI_MODEL = "gemini-3.8-flash"
+API_FOOTBALL_KEY = "paste_your_api_football_key_here"
+GEMINI_API_KEY = "paste_your_gemini_api_key_here"
+GEMINI_MODEL = "gemini-2.5-flash"
 ```
 
-5. Save and reboot the app.
+Save the secrets and reboot the app if Streamlit does not restart it automatically.
 
-If the selected Gemini model is unavailable on your API key's tier, change `GEMINI_MODEL` to a model shown as available in your Google AI Studio project. Free-tier model access and quotas vary by account, region and model.
+**Never commit API keys to GitHub.** This repository is public. Keep keys only in Streamlit Secrets.
 
-## Security
-- Never commit API keys to GitHub.
-- Store keys only in Streamlit Secrets.
-- If a key is accidentally published, revoke it at the provider and create a replacement.
+## Data coverage and limits
+- API-Football supplies fixtures, live fixtures, team/player data and its prediction endpoint where available.
+- Free plans have request limits and may have restricted competition/season coverage. This application cannot guarantee every worldwide league or continuous real-time updates on a free plan.
+- Fixtures are cached for 5 minutes; provider predictions and player profiles are cached for 1 hour to reduce API calls.
+- Use refresh buttons to clear the relevant fixture cache.
 
-## API limits and coverage
-The app caches fixture responses for five minutes and player/prediction responses for one hour to reduce API calls. API-Football free plans have daily request limits and competition/season coverage restrictions. The app cannot guarantee every worldwide competition, uninterrupted live updates, or unlimited use.
+## AI analysis
+Gemini explains the provider prediction payload. It is not a proprietary trained prediction model and does not guarantee outcomes. AI output is constrained to the data returned by the provider; missing information should be called out rather than invented.
 
-## Notes
-- Live fixture data is only as complete and current as the provider's coverage.
-- Player photos are displayed only when the provider returns a photo.
-- AI analysis must not be treated as a guaranteed prediction or betting advice.
+## Troubleshooting
+- If the app says the API key is missing, add `API_FOOTBALL_KEY` to Streamlit Secrets.
+- If AI analysis is unavailable, add `GEMINI_API_KEY` and confirm `GEMINI_MODEL` is available to your Google AI Studio project.
+- If there are no fixtures, try another date or check provider coverage and plan limits.
